@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutrition Result</title>
+  <script>
+    function getQueryParam(param) {
+      let urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    function showResult() {
+      let name = getQueryParam("name");
+      let age = parseInt(getQueryParam("age"));
+      let gender = getQueryParam("gender");
+      let weight = parseFloat(getQueryParam("weight"));
+      let height = parseFloat(getQueryParam("height"));
+      let activity = getQueryParam("activity");
+
+      // حساب BMR (Basal Metabolic Rate)
+      let bmr = 0;
+      if (gender === "ذكر") {
+        bmr = 88.36 + (13.4 * weight) + (4.8 * height) - (5.7 * age);
+      } else {
+        bmr = 447.6 + (9.2 * weight) + (3.1 * height) - (4.3 * age);
+      }
+
+      // معامل النشاط
+      let factor = 1.2; // قليل
+      if (activity === "متوسط") factor = 1.55;
+      if (activity === "عال") factor = 1.725;
+
+      // السعرات اليومية المناسبة
+      let caloriesNeeded = Math.round(bmr * factor);
+
+      // BMI
+      let heightM = height / 100;
+      let bmi = (weight / (heightM * heightM)).toFixed(1);
+
+      let bmiStatus = "";
+      if (bmi < 18.5) {
+        bmiStatus = "نحافة 🥦";
+      } else if (bmi >= 18.5 && bmi <= 24.9) {
+        bmiStatus = "وزن مثالي 💪";
+      } else if (bmi >= 25 && bmi <= 29.9) {
+        bmiStatus = "زيادة وزن ⚠️";
+      } else {
+        bmiStatus = "سمنة 🚨";
+      }
+
+      document.getElementById("output").innerHTML =
+        "<b>الاسم:</b> " + name + "<br>" +
+        "<b>العمر:</b> " + age + " سنة<br>" +
+        "<b>الجنس:</b> " + gender + "<br>" +
+        "<b>الوزن:</b> " + weight + " كجم<br>" +
+        "<b>الطول:</b> " + height + " سم<br>" +
+        "<b>نوع النشاط:</b> " + activity + "<br><br>" +
+        "<b>BMI:</b> " + bmi + " (" + bmiStatus + ")<br><br>" +
+        "✅ السعرات اليومية المناسبة ليك: <b>" + caloriesNeeded + " كالوري</b>";
+    }
+  </script>
+</head>
+<body onload="showResult()" style="font-family: Arial; text-align:center; background-color:#fff9f0;">
+  <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Logo" width="80" style="margin-top:20px;">
+  <h1>📊 Nutrition Result</h1>
+  <p id="output" style="font-size:18px; color:#333;"></p>
+</body>
+</html>
+

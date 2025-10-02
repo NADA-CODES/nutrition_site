@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutrition Form</title>
+</head>
+<body style="font-family: Arial; text-align:center; background-color: #f8fff2;">
+  <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Logo" width="80" style="margin-top:20px;">
+  <h1>🍏 Nutrition Form</h1>
+
+  <form action="result.html" method="get">
+    <label>اسمك:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>العمر:</label><br>
+    <input type="number" name="age" required><br><br>
+
+    <label>الجنس:</label><br>
+    <select name="gender" required>
+      <option value="ذكر">ذكر</option>
+      <option value="أنثى">أنثى</option>
+    </select><br><br>
+
+    <label>الوزن (كجم):</label><br>
+    <input type="number" name="weight" required><br><br>
+
+    <label>الطول (سم):</label><br>
+    <input type="number" name="height" required><br><br>
+
+    <label>نوع النشاط:</label><br>
+    <select name="activity" required>
+      <option value="قليل">قليل (جالس أغلب اليوم)</option>
+      <option value="متوسط">متوسط (حركة خفيفة/رياضة خفيفة)</option>
+      <option value="عال">عال (تمارين يومية/شغل مجهد)</option>
+    </select><br><br>
+
+    <button type="submit" style="padding:10px 20px; background-color:green; color:white; border:none; border-radius:5px; cursor:pointer;">
+      احسب السعرات ✅
+    </button>
+  </form>
+</body>
+</html>
